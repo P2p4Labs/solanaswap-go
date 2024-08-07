@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"log"
-	"pumpfun-parse/raydium_parse"
+	"sol-swap-parse/parse"
 
 	"github.com/gagliardetto/solana-go"
 	"github.com/gagliardetto/solana-go/rpc"
@@ -28,7 +28,7 @@ func main() {
 		log.Fatalf("error getting tx: %s", err)
 	}
 
-	rp, err := raydium_parse.NewRaydiumTransactionParser(tx)
+	rp, err := parse.NewRaydiumTransactionParser(tx)
 	if err != nil {
 		log.Fatalf("error creating raydium parser: %s", err)
 	}
@@ -38,7 +38,7 @@ func main() {
 		log.Fatalf("error parsing raydium tx: %s", err)
 	}
 
-	swapInfo := raydium_parse.ConvertToSwapInfo(raydiumTransactionData)
+	swapInfo := parse.ConvertToSwapInfo(raydiumTransactionData)
 
 	data, _ := json.MarshalIndent(swapInfo, "", "  ")
 	fmt.Println(string(data))
